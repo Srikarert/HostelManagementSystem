@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --color-charcoal-50: #f9f9f9;
+  --color-charcoal-100: #f1f1f1;
+  --color-charcoal-200: #e2e2e2;
+  --color-charcoal-205: #dedede;
+  --color-charcoal-300: #d4d4d4;
+  --color-charcoal-305: #b5b5b5;
+  --color-charcoal-350: #a8a8a8;
+  --color-charcoal-400: #a3a3a3;
+  --color-charcoal-450: #8a8a8a;
+  --color-charcoal-500: #737373;
+  --color-charcoal-550: #666666;
+  --color-charcoal-600: #525252;
+  --color-charcoal-705: #454545;
+  --color-charcoal-700: #404040;
+  --color-charcoal-750: #333333;
+  --color-charcoal-800: #262626;
+  --color-charcoal-850: #1c1c1c;
+  --color-charcoal-900: #171717;
+  --color-charcoal-950: #0a0a0a;
+
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #10b981;
+  --color-brand-550: #0e9f6e;
+  --color-brand-600: #059669;
+  --color-brand-650: #046c4e;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+
+  --color-red-550: #e02424;
+  --color-red-650: #9b1c1c;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-charcoal-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-charcoal-50 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-205 dark:bg-charcoal-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-charcoal-300 dark:bg-charcoal-700;
+}
+
+/* Glassmorphic Cards */
+.glass {
+  @apply bg-white/70 dark:bg-charcoal-900/70 backdrop-blur-md border border-white/20 dark:border-charcoal-800/40;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-charcoal-900/60 backdrop-blur-lg border border-charcoal-200/50 dark:border-charcoal-800/50 shadow-sm hover:shadow-md transition-all duration-300;
+}
+
+/* Gradient effects */
+.brand-gradient {
+  @apply bg-gradient-to-tr from-brand-600 to-emerald-400;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-charcoal-900 to-charcoal-600 dark:from-white dark:to-charcoal-400;
+}
+
+.text-brand-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-emerald-400;
+}
+
+/* Keyframes for smooth animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
